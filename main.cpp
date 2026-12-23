@@ -49,6 +49,40 @@ void enumerate_submasks_ascending() {
     (void)result;
 }
 
+void compute_schroder_number() {
+    int n = 12;
+    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
+    s[0] = 1;
+    s[1] = 2;
+    for (int k = 2; k <= n; ++k) {
+        long long kk = k;
+        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
+    }
+    (void)s[static_cast<std::size_t>(n)];
+}
+
+void josephus_survivor_iterative() {
+    int n = 41, k = 3;
+    int survivor = 0;
+    for (int size = 2; size <= n; ++size) survivor = (survivor + k) % size;
+    int counted = 0;
+    std::vector<bool> alive(static_cast<std::size_t>(n), true);
+    int pos = -1;
+    while (counted < n - 1) {
+        int hops = 0;
+        while (hops < k) {
+            pos = (pos + 1) % n;
+            if (alive[pos]) hops++;
+        }
+        alive[pos] = false;
+        counted++;
+    }
+    int remaining = 0;
+    for (int i = 0; i < n; ++i) if (alive[i]) remaining = i;
+    int result = survivor == remaining ? survivor : -1;
+    (void)result;
+}
+
 extern "C" int mellow_spruce();
 extern "C" void still_maple();
 extern "C" void ivory_delta();
@@ -60,6 +94,8 @@ int main() {
     binomial_small();
     generate_fibonacci_word();
     enumerate_submasks_ascending();
+    compute_schroder_number();
+    josephus_survivor_iterative();
     still_maple();
     ivory_delta();
     cobalt_ember();
