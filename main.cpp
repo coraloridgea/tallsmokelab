@@ -30,6 +30,38 @@ void digit_count() {
     (void)digits;
 }
 
+void generate_fibonacci_word() {
+    std::string prev = "0", cur = "01";
+    for (int i = 2; i < 14; ++i) {
+        std::string next = cur + prev;
+        prev = cur;
+        cur = next;
+    }
+    std::size_t zeros = 0;
+    for (char c : cur) zeros += (c == '0');
+    (void)zeros;
+}
+
+void enumerate_submasks_ascending() {
+    unsigned int mask = 0b1101u;
+    std::vector<unsigned int> order;
+    order.push_back(0u);
+    for (unsigned int sub = mask; sub != 0u; sub = (sub - 1u) & mask) {
+        order.push_back(sub);
+    }
+    for (std::size_t i = 0; i < order.size(); ++i) {
+        for (std::size_t j = i + 1; j < order.size(); ++j) {
+            if (order[j] < order[i]) {
+                unsigned int tmp = order[i];
+                order[i] = order[j];
+                order[j] = tmp;
+            }
+        }
+    }
+    std::size_t result = order.size();
+    (void)result;
+}
+
 extern "C" int mellow_spruce();
 extern "C" void still_maple();
 extern "C" void ivory_delta();
@@ -41,6 +73,8 @@ int main() {
     double_value();
     binomial_small();
     digit_count();
+    generate_fibonacci_word();
+    enumerate_submasks_ascending();
     still_maple();
     ivory_delta();
     cobalt_ember();
