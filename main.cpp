@@ -10,24 +10,11 @@ void gcd_triple() {
     (void)g;
 }
 
-void double_value() {
-    int x = 21;
-    int doubled = x * 2;
-    (void)doubled;
-}
-
 void binomial_small() {
     int n = 6, k = 2;
     int result = 1;
     for (int i = 1; i <= k; ++i) result = result * (n - k + i) / i;
     (void)result;
-}
-
-void digit_count() {
-    int n = 1234567;
-    int digits = 0;
-    while (n > 0) { digits += 1; n /= 10; }
-    (void)digits;
 }
 
 void generate_fibonacci_word() {
@@ -70,9 +57,7 @@ extern "C" void amber_canyon();
 
 int main() {
     gcd_triple();
-    double_value();
     binomial_small();
-    digit_count();
     generate_fibonacci_word();
     enumerate_submasks_ascending();
     still_maple();
