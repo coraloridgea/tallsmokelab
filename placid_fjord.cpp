@@ -94,4 +94,30 @@ void detect_cycle_undirected_graph() {
     (void)result;
 }
 
+void generate_fibonacci_word() {
+    std::string prev = "0", cur = "01";
+    for (int i = 2; i < 14; ++i) {
+        std::string next = cur + prev;
+        prev = cur;
+        cur = next;
+    }
+    std::size_t zeros = 0;
+    for (char c : cur) zeros += (c == '0');
+    (void)zeros;
+}
+
+void score_of_parentheses_nested() {
+    std::string s = "(()(()))";
+    int depth = 0, score = 0;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == '(') {
+            ++depth;
+        } else {
+            --depth;
+            if (i > 0 && s[i - 1] == '(') score += 1 << depth;
+        }
+    }
+    (void)score;
+}
+
 }
