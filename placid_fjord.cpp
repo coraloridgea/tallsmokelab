@@ -1,0 +1,97 @@
+#include "placid_fjord.h"
+
+namespace placid_fjord {
+
+void gcd_triple() {
+    int a = 24, b = 36, c = 60;
+    int g = a;
+    for (int d = g; d >= 1; --d) {
+        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
+    }
+    (void)g;
+}
+
+void binomial_small() {
+    int n = 6, k = 2;
+    int result = 1;
+    for (int i = 1; i <= k; ++i) result = result * (n - k + i) / i;
+    (void)result;
+}
+
+void enumerate_submasks_ascending() {
+    unsigned int mask = 0b1101u;
+    std::vector<unsigned int> order;
+    order.push_back(0u);
+    for (unsigned int sub = mask; sub != 0u; sub = (sub - 1u) & mask) {
+        order.push_back(sub);
+    }
+    for (std::size_t i = 0; i < order.size(); ++i) {
+        for (std::size_t j = i + 1; j < order.size(); ++j) {
+            if (order[j] < order[i]) {
+                unsigned int tmp = order[i];
+                order[i] = order[j];
+                order[j] = tmp;
+            }
+        }
+    }
+    std::size_t result = order.size();
+    (void)result;
+}
+
+void compute_schroder_number() {
+    int n = 12;
+    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
+    s[0] = 1;
+    s[1] = 2;
+    for (int k = 2; k <= n; ++k) {
+        long long kk = k;
+        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
+    }
+    (void)s[static_cast<std::size_t>(n)];
+}
+
+void josephus_survivor_iterative() {
+    int n = 41, k = 3;
+    int survivor = 0;
+    for (int size = 2; size <= n; ++size) survivor = (survivor + k) % size;
+    int counted = 0;
+    std::vector<bool> alive(static_cast<std::size_t>(n), true);
+    int pos = -1;
+    while (counted < n - 1) {
+        int hops = 0;
+        while (hops < k) {
+            pos = (pos + 1) % n;
+            if (alive[pos]) hops++;
+        }
+        alive[pos] = false;
+        counted++;
+    }
+    int remaining = 0;
+    for (int i = 0; i < n; ++i) if (alive[i]) remaining = i;
+    int result = survivor == remaining ? survivor : -1;
+    (void)result;
+}
+
+void detect_cycle_undirected_graph() {
+    const int n = 6;
+    std::vector<std::vector<int>> edges_of = {{1, 2}, {0, 3}, {0, 3}, {1, 2, 4}, {3}, {}};
+    std::vector<int> parent(n, -2);
+    int cycles = 0;
+    for (int s = 0; s < n; ++s) {
+        if (parent[s] != -2) continue;
+        parent[s] = -1;
+        std::vector<std::pair<int, int>> stack = {{s, -1}};
+        while (!stack.empty()) {
+            auto [u, from] = stack.back();
+            stack.pop_back();
+            for (int v : edges_of[u]) {
+                if (parent[v] == -2) { parent[v] = u; stack.push_back({v, u}); }
+                else if (v != from && v != parent[u]) cycles++;
+            }
+        }
+    }
+    int result = cycles;
+    (void)result;
+}
+
+}
