@@ -83,20 +83,6 @@ void josephus_survivor_iterative() {
     (void)result;
 }
 
-void score_of_parentheses_nested() {
-    std::string s = "(()(()))";
-    int depth = 0, score = 0;
-    for (std::size_t i = 0; i < s.size(); ++i) {
-        if (s[i] == '(') {
-            ++depth;
-        } else {
-            --depth;
-            if (i > 0 && s[i - 1] == '(') score += 1 << depth;
-        }
-    }
-    (void)score;
-}
-
 void detect_cycle_undirected_graph() {
     const int n = 6;
     std::vector<std::vector<int>> edges_of = {{1, 2}, {0, 3}, {0, 3}, {1, 2, 4}, {3}, {}};
@@ -132,7 +118,6 @@ int main() {
     enumerate_submasks_ascending();
     compute_schroder_number();
     josephus_survivor_iterative();
-    score_of_parentheses_nested();
     detect_cycle_undirected_graph();
     still_maple();
     ivory_delta();
