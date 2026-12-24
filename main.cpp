@@ -17,18 +17,6 @@ void binomial_small() {
     (void)result;
 }
 
-void generate_fibonacci_word() {
-    std::string prev = "0", cur = "01";
-    for (int i = 2; i < 14; ++i) {
-        std::string next = cur + prev;
-        prev = cur;
-        cur = next;
-    }
-    std::size_t zeros = 0;
-    for (char c : cur) zeros += (c == '0');
-    (void)zeros;
-}
-
 void enumerate_submasks_ascending() {
     unsigned int mask = 0b1101u;
     std::vector<unsigned int> order;
@@ -114,7 +102,6 @@ extern "C" void amber_canyon();
 int main() {
     gcd_triple();
     binomial_small();
-    generate_fibonacci_word();
     enumerate_submasks_ascending();
     compute_schroder_number();
     josephus_survivor_iterative();
