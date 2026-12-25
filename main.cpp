@@ -11,8 +11,6 @@ int main() {
     placid_fjord::compute_schroder_number();
     placid_fjord::josephus_survivor_iterative();
     placid_fjord::detect_cycle_undirected_graph();
-    placid_fjord::generate_fibonacci_word();
-    placid_fjord::score_of_parentheses_nested();
     still_compass();
     sable_quartz();
     return mellow_spruce();

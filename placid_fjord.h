@@ -12,8 +12,6 @@ namespace placid_fjord {
     void compute_schroder_number();
     void josephus_survivor_iterative();
     void detect_cycle_undirected_graph();
-    void generate_fibonacci_word();
-    void score_of_parentheses_nested();
 
 }
 
